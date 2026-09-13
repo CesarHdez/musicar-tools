@@ -115,24 +115,51 @@ Para abrir una progresión concreta directamente: `progresion/?p=<id>`.
 
 ## Publicar en GitHub Pages
 
-1. Crea el repositorio y sube la carpeta:
+El sitio ya está publicado en **https://CesarHdez.github.io/musicar-tools/**. A partir de aquí,
+**cada `git push` a `main` actualiza la web sola** en un par de minutos. No hay que tocar nada más:
 
 ```bash
-git init && git add . && git commit -m "Herramientas de la Sala Musicar"
+git add . && git commit -m "Lo que hayas cambiado" && git push
 ```
 
-2. Conéctalo con GitHub y súbelo (sustituye `USUARIO` y `REPO`):
+GitHub Pages sirve por HTTPS, que es justo lo que necesita el micrófono para funcionar.
+
+### Cómo se dejó montado (por si hay que rehacerlo)
+
+El repositorio es **público**: en las cuentas gratuitas de GitHub, Pages sólo funciona con repos
+públicos. El código se ve, pero el sitio no tiene backend ni datos de nadie, así que no hay nada
+que ocultar.
+
+1. Crear el repo y subirlo:
 
 ```bash
-git remote add origin https://github.com/USUARIO/REPO.git && git branch -M main && git push -u origin main
+git init -b main && git add . && git commit -m "Herramientas de la Sala Musicar"
+gh repo create musicar-tools --public --source=. --push
 ```
 
-3. En GitHub: **Settings → Pages → Build and deployment**, en *Source* elige **Deploy from a branch**,
-   rama `main` y carpeta `/ (root)`. Guarda.
+2. Activar Pages sirviendo la rama `main` desde la raíz:
 
-4. En un par de minutos el sitio queda en `https://USUARIO.github.io/REPO/`.
+```bash
+gh api -X POST repos/CesarHdez/musicar-tools/pages -f "source[branch]=main" -f "source[path]=/"
+```
 
-GitHub Pages sirve por HTTPS, que es lo que necesita el micrófono para funcionar.
+   Lo mismo desde la web: **Settings → Pages → Build and deployment**, en *Source* elegir
+   **Deploy from a branch**, rama `main` y carpeta `/ (root)`.
+
+3. Ver el estado del despliegue:
+
+```bash
+gh api repos/CesarHdez/musicar-tools/pages --jq '.status, .html_url'
+```
+
+**El archivo `.nojekyll` de la raíz no se puede borrar.** Sin él, GitHub Pages pasa el sitio por
+Jekyll, que ignora cualquier carpeta o archivo que empiece por guión bajo. Está vacío a propósito:
+lo único que importa es que exista.
+
+Todas las rutas del sitio son **relativas** (`./assets/…`, `../data/…`), nunca absolutas. Por eso
+funciona igual servido desde la raíz de un dominio que desde una subcarpeta como
+`/musicar-tools/`. Si alguna vez añades un enlace, mantenlo relativo o el sitio se romperá en Pages
+aunque en local se vea bien.
 
 ## Probar en local
 
