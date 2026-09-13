@@ -1,0 +1,125 @@
+/* keyboard.css — teclado de piano compartido. Las medidas las fija el JS;
+   el color sale entero de los tokens de base.css. */
+
+.kb-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 6px;
+}
+
+.kb-scroll.enmarcado {
+  border-radius: var(--radio);
+  background: var(--superficie-alta);
+  border: 1px solid var(--borde);
+  padding: 8px;
+}
+
+.kb {
+  position: relative;
+  display: flex;
+  user-select: none;
+  /* Centrado cuando cabe en su caja. Si desborda, los márgenes automáticos se
+     resuelven a cero y el desplazamiento lateral sigue funcionando igual. */
+  margin: 0 auto;
+}
+
+.wk {
+  position: relative;
+  background: linear-gradient(var(--tecla-blanca-a), var(--tecla-blanca-b));
+  border: 1px solid var(--tecla-borde);
+  border-right-width: 0;
+  border-radius: 0 0 6px 6px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 7px;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  color: var(--tecla-blanca-texto);
+  transition: background .1s;
+}
+
+.wk:last-of-type { border-right-width: 1px; }
+
+.bk {
+  position: absolute;
+  top: 0;
+  z-index: 3;
+  margin: 0;
+  background: linear-gradient(var(--tecla-negra-a), var(--tecla-negra-b));
+  border: 0;
+  border-radius: 0 0 5px 5px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 6px;
+  font: inherit;
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--tecla-negra-texto);
+  transition: background .1s;
+}
+
+button.wk, button.bk { cursor: pointer; }
+
+/* ---------- estados ----------
+   Los cuatro rellenos (acierto, error y las dos manos) están elegidos dentro de
+   la ventana de luminancia que supera 3:1 contra la tecla blanca Y contra la
+   negra a la vez. Por eso basta una regla por estado y no una por tipo de tecla. */
+
+.wk.press { filter: brightness(.93); }
+.bk.press { filter: brightness(1.45); }
+
+.good { background: var(--tecla-acierto); color: var(--tecla-estado-texto); }
+.bad  { background: var(--tecla-error); color: var(--tecla-estado-texto); }
+
+/* El color no puede ser la única señal (WCAG 1.4.1): acierto y fallo llevan
+   además un glifo, que también los distingue en impresión o en acromatopsia. */
+.wk.good::after, .bk.good::after,
+.wk.bad::after, .bk.bad::after {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.wk.good::after, .bk.good::after { content: "✓"; }
+.wk.bad::after,  .bk.bad::after  { content: "✗"; }
+
+/* manos, en la herramienta de progresión */
+.rh { background: var(--mano-derecha); color: var(--mano-derecha-texto); }
+.lh { background: var(--mano-izquierda); color: var(--mano-izquierda-texto); }
+
+.wk.mute { opacity: .5; cursor: default; }
+.bk.mute { opacity: .45; cursor: default; color: transparent; }
+
+/* ---------- leyenda de colores ---------- */
+
+.legend {
+  display: flex;
+  gap: 14px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--texto-tenue);
+  margin: 9px 2px 0;
+}
+
+.legend .dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  margin-right: 5px;
+  vertical-align: -1px;
+}
+
+.legend .dot.der { background: var(--mano-derecha); }
+.legend .dot.izq { background: var(--mano-izquierda); }

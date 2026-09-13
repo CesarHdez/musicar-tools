@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Sala Musicar — herramientas de piano</title>
+<meta name="description" content="Herramientas de práctica de piano de la Sala Musicar: lectura de pentagrama y progresión de acordes de la semana.">
+<link rel="icon" href="./assets/img/logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/css/base.css">
+<style>
+  /* Eco del logo: rótulo pequeño y muy espaciado sobre el nombre en grueso. */
+  .portada .rotulo {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--texto-tenue);
+    margin: 4px 0 4px;
+  }
+
+  .portada h1 {
+    font-size: 40px;
+    font-weight: 800;
+    letter-spacing: -.025em;
+    text-transform: uppercase;
+    margin: 0 0 10px;
+  }
+
+  .tarjeta {
+    display: block;
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    padding: 18px 20px;
+    margin-bottom: 12px;
+    text-decoration: none;
+    color: var(--texto);
+    transition: background-color .14s ease, border-color .14s ease;
+  }
+
+  .tarjeta:hover { background: var(--superficie-alta); border-color: var(--acento); }
+
+  .tarjeta h2 {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--acento);
+    margin: 0 0 8px;
+  }
+
+  .tarjeta p { margin: 0; font-size: 14px; color: var(--texto-tenue); line-height: 1.5; }
+
+  .tarjeta .detalles {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--borde-suave);
+    font-size: 12.5px;
+    color: var(--texto-debil);
+  }
+
+  .tarjeta .detalles b { color: var(--texto); font-weight: 600; }
+
+  .nota-pie { margin-top: 26px; font-size: 12.5px; color: var(--texto-debil); line-height: 1.6; }
+
+  /* El logo entero, al tamaño en que su texto interior sí se lee. */
+  .marca-grande { margin: 4px 0 18px; }
+</style>
+<script>
+(function(){try{
+  var g=localStorage.getItem('musicar:tema');
+  var m=g?JSON.parse(g):'auto';
+  var osc=m==='oscuro'||(m!=='claro'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.dataset.tema=osc?'oscuro':'claro';
+  document.documentElement.dataset.temaModo=m;
+}catch(e){document.documentElement.dataset.tema='oscuro';}})();
+</script>
+</head>
+<body data-pagina="inicio">
+<main class="wrap portada">
+  <div class="marca-grande" id="marcaGrande" aria-hidden="true"></div>
+  <p class="rotulo">Sala</p>
+  <h1>Musicar</h1>
+  <p class="lead">Dos herramientas de práctica para trabajar entre clase y clase.</p>
+
+  <a class="tarjeta" href="./lectura/">
+    <h2>Lectura</h2>
+    <p>Una nota en el pentagrama, tú la identificas. Clave de sol o de fa, con o sin alteraciones, en modo estudio o contrarreloj.</p>
+    <p class="detalles">Puedes responder <b>tocando en la pantalla</b> o <b>tocando en tu piano</b>, con el micrófono escuchando.</p>
+  </a>
+
+  <a class="tarjeta" href="./progresion/">
+    <h2>Progresión de la semana</h2>
+    <p>Una rueda de acordes distinta cada lunes, con voicings para las dos manos, teclado resaltado y canciones que la usan.</p>
+    <p class="detalles">Banco de <b>50 progresiones</b>, de la rueda pop al blues de jazz. Se puede explorar entero.</p>
+  </a>
+
+  <p class="nota-pie">
+    Todo funciona dentro del navegador, sin instalar nada. El micrófono, si lo activas,
+    se procesa en el propio dispositivo: no se envía ni se graba.
+  </p>
+</main>
+
+<script src="./assets/js/store.js"></script>
+<script src="./assets/js/tema.js"></script>
+<script src="./assets/js/marca.js"></script>
+<script src="./assets/js/nav.js"></script>
+<script>
+  // El logo de la portada, al tamaño en que su texto interior ya se lee.
+  if (window.Marca) {
+    window.Marca.pintar(document.getElementById("marcaGrande"), { tam: 112, base: "./", conTexto: true });
+  }
+</script>
+</body>
+</html>

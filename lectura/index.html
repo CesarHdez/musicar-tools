@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Lectura — Sala Musicar</title>
+<meta name="description" content="Entrenador de lectura de pentagrama: responde tocando en la pantalla o con el micrófono, en modo estudio o contrarreloj.">
+<link rel="icon" href="../assets/img/logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Noto+Music&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/keyboard.css">
+<link rel="stylesheet" href="./lectura.css">
+<script>
+(function(){try{
+  var g=localStorage.getItem('musicar:tema');
+  var m=g?JSON.parse(g):'auto';
+  var osc=m==='oscuro'||(m!=='claro'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.dataset.tema=osc?'oscuro':'claro';
+  document.documentElement.dataset.temaModo=m;
+}catch(e){document.documentElement.dataset.tema='oscuro';}})();
+</script>
+</head>
+<body data-pagina="lectura">
+<main class="wrap">
+
+  <div class="titulo-fila">
+    <h1>Lectura</h1>
+    <div class="sub" id="ctxLabel">clave de sol · naturales</div>
+  </div>
+
+  <!-- modo de trabajo -->
+  <div class="seg seg-modo" id="segModo">
+    <button data-v="estudio" aria-pressed="true">Estudio</button>
+    <button data-v="juego" aria-pressed="false">Contrarreloj</button>
+  </div>
+
+  <!-- barra del juego -->
+  <section class="juego oculto" id="juegoBar" aria-label="Partida contrarreloj">
+    <div class="juego-config" id="juegoConfig">
+      <p>Duración de la partida</p>
+      <div class="seg" id="segDuracion">
+        <button data-v="60" aria-pressed="true">1 min</button>
+        <button data-v="120" aria-pressed="false">2 min</button>
+        <button data-v="180" aria-pressed="false">3 min</button>
+        <button data-v="300" aria-pressed="false">5 min</button>
+      </div>
+      <div class="juego-lanzar">
+        <button class="btn primary" id="btnJugar" type="button">Empezar partida</button>
+        <span class="record" id="record">Sin récord todavía</span>
+      </div>
+    </div>
+
+    <div class="juego-vivo oculto" id="juegoVivo">
+      <div class="reloj"><b id="reloj">1:00</b><span>restante</span></div>
+      <div class="puntos"><b id="puntos">0</b><span>puntos</span></div>
+      <button class="btn" id="btnTerminar" type="button">Terminar</button>
+      <div class="barra-tiempo"><i id="barraTiempo"></i></div>
+    </div>
+  </section>
+
+  <div class="marco-pauta">
+    <div class="stage">
+      <svg id="staff" viewBox="0 0 400 210" role="img" aria-label="Pentagrama con una nota"></svg>
+    </div>
+  </div>
+
+  <p class="verdict" id="verdict" role="status" aria-live="polite">&nbsp;</p>
+
+  <!-- resultado de la partida -->
+  <section class="resultado panel oculto" id="resultado" aria-live="polite">
+    <h2 id="resTitulo">Se acabó el tiempo</h2>
+    <div class="res-puntos"><b id="resPuntos">0</b><span>puntos</span></div>
+    <dl class="res-detalle">
+      <dt>Aciertos</dt><dd id="resAciertos">0</dd>
+      <dt>Fallos</dt><dd id="resFallos">0</dd>
+      <dt>Precisión</dt><dd id="resPrecision">—</dd>
+      <dt>Ritmo</dt><dd id="resRitmo">—</dd>
+      <dt>Mejor racha</dt><dd id="resRacha">0</dd>
+    </dl>
+    <p class="res-record oculto" id="resRecord">¡Récord nuevo!</p>
+    <div class="acciones">
+      <button class="btn primary" id="btnOtra" type="button">Otra partida</button>
+      <button class="btn" id="btnCerrarRes" type="button">Volver a estudiar</button>
+    </div>
+  </section>
+
+  <!-- cómo se responde: justo encima del teclado, que es donde se responde -->
+  <section class="respuesta" aria-label="Forma de responder">
+    <span class="etq">Respondes</span>
+    <div class="seg" id="segEntrada">
+      <button data-v="pantalla" aria-pressed="true">En pantalla</button>
+      <button data-v="micro" aria-pressed="false">Con el micrófono</button>
+    </div>
+  </section>
+
+  <!-- micrófono -->
+  <section class="mic panel oculto" id="micPanel" aria-label="Entrada por micrófono">
+    <div class="mic-cabecera">
+      <button class="btn primary mic-boton" id="micToggle" type="button">Activar micrófono</button>
+      <span class="mic-estado" id="micEstado">Pulsa para dar permiso y empezar a escuchar tu piano.</span>
+    </div>
+
+    <div class="mic-medidor" id="micMedidorCaja" aria-hidden="true">
+      <div class="barra"><i id="micBarra"></i></div>
+      <div class="mic-nota"><b id="micNota">—</b><span id="micCents"></span></div>
+    </div>
+    <div class="afinador" id="afinador" aria-hidden="true"><i id="aguja"></i></div>
+
+    <div class="mic-ajustes">
+      <div class="mic-ajuste">
+        <p>Octava</p>
+        <div class="seg" id="segOctava">
+          <button data-v="si" aria-pressed="true">Ignorarla</button>
+          <button data-v="no" aria-pressed="false">Exigirla</button>
+        </div>
+      </div>
+      <div class="mic-ajuste">
+        <p>Sensibilidad</p>
+        <div class="seg" id="segSensibilidad">
+          <button data-v="alta" aria-pressed="false">Alta</button>
+          <button data-v="media" aria-pressed="true">Media</button>
+          <button data-v="baja" aria-pressed="false">Baja</button>
+        </div>
+      </div>
+    </div>
+    <p class="ayuda">Con la octava ignorada basta con tocar la nota correcta en cualquier octava. Si la sala tiene ruido, baja la sensibilidad.</p>
+  </section>
+
+  <div class="kb-nav oculto" id="kbNav">
+    <button class="oct" id="octMenos" type="button" aria-label="Mover el teclado una octava hacia los graves">‹</button>
+    <span class="oct-etq" id="octEtq"></span>
+    <button class="oct" id="octVer" type="button">Ver la nota</button>
+    <button class="oct conmutador" id="btnNombres" type="button" aria-pressed="true">Nombres</button>
+    <button class="oct" id="octMas" type="button" aria-label="Mover el teclado una octava hacia los agudos">›</button>
+  </div>
+
+  <div class="kb-scroll"><div id="kb"></div></div>
+  <p class="kb-nota oculto" id="kbNota">El teclado queda de referencia: la respuesta la toma el micrófono.</p>
+
+  <div class="score" id="score">
+    <div class="cell"><b id="sHit">0</b><span>aciertos</span></div>
+    <div class="cell"><b id="sMiss">0</b><span>fallos</span></div>
+    <div class="cell streak"><b id="sStreak">0</b><span>racha</span></div>
+    <div class="cell"><b id="sTime">—</b><span>seg/nota</span></div>
+  </div>
+
+  <details class="config">
+    <summary>Configuración</summary>
+
+    <div class="row">
+      <p>Clave</p>
+      <div class="seg" id="segClef">
+        <button data-v="treble" aria-pressed="true">Sol</button>
+        <button data-v="bass" aria-pressed="false">Fa</button>
+        <button data-v="both" aria-pressed="false">Alternar</button>
+      </div>
+    </div>
+
+    <div class="row">
+      <p>Alteraciones</p>
+      <div class="seg" id="segAcc">
+        <button data-v="none" aria-pressed="true">Naturales</button>
+        <button data-v="sharp" aria-pressed="false">Sostenidos</button>
+        <button data-v="flat" aria-pressed="false">Bemoles</button>
+        <button data-v="mixed" aria-pressed="false">Mezcla</button>
+      </div>
+    </div>
+
+    <div class="row">
+      <p>Frecuencia de alteraciones</p>
+      <div class="seg" id="segDens">
+        <button data-v="0.3" aria-pressed="true">Pocas</button>
+        <button data-v="0.6" aria-pressed="false">Bastantes</button>
+        <button data-v="1" aria-pressed="false">Sólo alteradas</button>
+      </div>
+    </div>
+
+    <div class="row">
+      <p>Extensión</p>
+      <div class="seg" id="segRange">
+        <button data-v="lines" aria-pressed="true">Sólo pentagrama</button>
+        <button data-v="ledger" aria-pressed="false">Con líneas adicionales</button>
+      </div>
+    </div>
+
+    <div class="row">
+      <p>Nombres de las notas</p>
+      <div class="seg" id="segNames">
+        <button data-v="latin" aria-pressed="true">Do Re Mi</button>
+        <button data-v="letters" aria-pressed="false">C D E</button>
+      </div>
+    </div>
+
+    <div class="row">
+      <p>Etiquetas en las teclas</p>
+      <div class="seg" id="segLabels">
+        <button data-v="on" aria-pressed="true">Visibles</button>
+        <button data-v="off" aria-pressed="false">Ocultas</button>
+      </div>
+    </div>
+
+    <div class="row">
+      <p>Sonido al pulsar</p>
+      <div class="seg" id="segSound">
+        <button data-v="on" aria-pressed="true">Activado</button>
+        <button data-v="off" aria-pressed="false">Silencio</button>
+      </div>
+    </div>
+  </details>
+
+  <details class="config guia" id="guiaNotas">
+    <summary>Guía: qué nota va en cada línea</summary>
+
+    <div class="row">
+      <p>Clave de sol</p>
+      <div class="marco-pauta"><div class="stage">
+        <svg id="guiaSol" viewBox="0 0 470 180" role="img" aria-label="Notas de cada línea y espacio en clave de sol"></svg>
+      </div></div>
+      <p class="guia-fila"><b>En las líneas</b><span id="guiaSolLineas"></span></p>
+      <p class="guia-fila"><b>En los espacios</b><span id="guiaSolEspacios"></span></p>
+    </div>
+
+    <div class="row">
+      <p>Clave de fa</p>
+      <div class="marco-pauta"><div class="stage">
+        <svg id="guiaFa" viewBox="0 0 470 180" role="img" aria-label="Notas de cada línea y espacio en clave de fa"></svg>
+      </div></div>
+      <p class="guia-fila"><b>En las líneas</b><span id="guiaFaLineas"></span></p>
+      <p class="guia-fila"><b>En los espacios</b><span id="guiaFaEspacios"></span></p>
+    </div>
+
+    <p class="ayuda">Las notas en gris quedan fuera del pentagrama y se escriben con líneas adicionales. El do central es el que une las dos claves: es la primera línea adicional bajo la clave de sol y la primera por encima de la de fa.</p>
+  </details>
+
+  <div class="acciones" id="accionesEstudio">
+    <button class="btn primary" id="btnNext" type="button">Saltar nota</button>
+    <button class="btn" id="btnReset" type="button">Reiniciar marcador</button>
+  </div>
+</main>
+
+<footer class="site-footer" id="pie">Toca en el teclado la nota que ves escrita.</footer>
+
+<script src="../assets/js/store.js"></script>
+<script src="../assets/js/tema.js"></script>
+<script src="../assets/js/marca.js"></script>
+<script src="../assets/js/nav.js"></script>
+<script src="../assets/js/theory.js"></script>
+<script src="../assets/js/audio.js"></script>
+<script src="../assets/js/keyboard.js"></script>
+<script src="./pitch.js"></script>
+<script src="./lectura.js"></script>
+</body>
+</html>

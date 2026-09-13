@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Progresión de la semana — Sala Musicar</title>
+<meta name="description" content="La progresión de acordes de la semana, con voicings de las dos manos, teclado resaltado y canciones que la usan.">
+<link rel="icon" href="../assets/img/logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/keyboard.css">
+<link rel="stylesheet" href="./progresion.css">
+<script>
+(function(){try{
+  var g=localStorage.getItem('musicar:tema');
+  var m=g?JSON.parse(g):'auto';
+  var osc=m==='oscuro'||(m!=='claro'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.dataset.tema=osc?'oscuro':'claro';
+  document.documentElement.dataset.temaModo=m;
+}catch(e){document.documentElement.dataset.tema='oscuro';}})();
+</script>
+</head>
+<body data-pagina="progresion">
+<main class="wrap">
+
+  <p class="kicker" id="kicker">Cargando…</p>
+  <h1 id="titulo">—</h1>
+  <p class="roman" id="roman"></p>
+
+  <div id="cargando" class="panel aviso">Cargando el banco de progresiones…</div>
+
+  <div id="contenido" class="oculto">
+
+    <div class="chords" id="chords"></div>
+
+    <div class="kb-scroll enmarcado"><div id="kb"></div></div>
+    <div class="legend">
+      <span><i class="dot der"></i>mano derecha</span>
+      <span><i class="dot izq"></i>mano izquierda</span>
+    </div>
+
+    <div class="panel detalle" id="detalle"></div>
+
+    <div class="acciones">
+      <button class="btn primary" id="play">Reproducir el ciclo</button>
+      <button class="btn" id="uno">Sólo este acorde</button>
+    </div>
+
+    <div class="bpm">
+      <span id="bpmLabel">72 bpm</span>
+      <input type="range" id="bpm" min="40" max="140" value="72" step="2" aria-label="Tempo en pulsaciones por minuto">
+    </div>
+
+    <h3>Canciones sobre esta progresión</h3>
+    <ul class="lista songs" id="songs"></ul>
+
+    <details class="config" id="explorador">
+      <summary>Explorar todo el banco</summary>
+
+      <div class="row">
+        <p>Nivel</p>
+        <div class="seg" id="segNivel">
+          <button data-v="todos" aria-pressed="true">Todos</button>
+          <button data-v="inicial" aria-pressed="false">Inicial</button>
+          <button data-v="intermedio" aria-pressed="false">Intermedio</button>
+          <button data-v="avanzado" aria-pressed="false">Avanzado</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <p>Familia</p>
+        <div class="seg" id="segFamilia"></div>
+      </div>
+
+      <div class="row">
+        <p id="contador">—</p>
+        <ul class="lista banco" id="banco"></ul>
+      </div>
+    </details>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  La progresión cambia sola cada lunes. Puedes abrir cualquier otra desde «Explorar todo el banco».
+</footer>
+
+<script src="../assets/js/store.js"></script>
+<script src="../assets/js/tema.js"></script>
+<script src="../assets/js/marca.js"></script>
+<script src="../assets/js/nav.js"></script>
+<script src="../assets/js/theory.js"></script>
+<script src="../assets/js/audio.js"></script>
+<script src="../assets/js/keyboard.js"></script>
+<script src="./progresion.js"></script>
+</body>
+</html>

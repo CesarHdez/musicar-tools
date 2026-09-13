@@ -1,0 +1,34 @@
+EL LOGO DE LA SALA
+==================
+
+logo.png  <- ESTE es el logo de la sala, el que se está usando ahora mismo.
+
+Se muestra en la cabecera de las tres pantallas (a 34 px), en grande en la
+portada (a 112 px) y como icono de pestaña. La web lo busca sola: no hay que
+tocar código.
+
+
+Cómo cambiarlo
+--------------
+
+Basta con sustituir el archivo, conservando el nombre. Si tienes el logo en
+vectorial, guárdalo como logo.svg: si existen los dos, gana el .svg (y se ve
+nítido a cualquier tamaño).
+
+Recomendación: cuadrado, y de 512x512 px o más si es PNG.
+
+El actual salió de una captura de pantalla, así que es de 150x150 px. Se ve
+bien en la cabecera, pero si tienes el original en mejor resolución merece la
+pena cambiarlo: en la portada se muestra a 112 px y en pantallas retina eso
+pide unos 224 px de verdad.
+
+El fondo de fuera del círculo está en transparente, así que el disco se ve
+limpio tanto en modo claro como en oscuro.
+
+
+Qué es logo-respaldo.svg
+------------------------
+
+Un dibujo aproximado hecho a mano (círculo, teclado estilizado y las palabras
+SALA y MUSICAR). Sólo se usaría si se borrara logo.png y no hubiera logo.svg,
+para que el sitio no quedara sin marca. Ahora mismo no se ve en ninguna parte.

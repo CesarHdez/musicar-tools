@@ -1,0 +1,823 @@
+{
+  "version": 2,
+  "_notas": "Banco de progresiones del entrenador. Para agregar una progresión nueva basta con añadir un objeto a esta lista: los voicings de mano derecha e izquierda se calculan solos a partir de los cifrados de 'acordes'. Si quieres fijar un voicing a mano, agrega 'voicings': [{'izq':['C3'],'der':['E4','G4','C5']}, ...] con un objeto por acorde. Campos obligatorios: id, nombre, tonica, modo, tonalidad, grados, acordes. El resto es opcional.",
+  "_rotacion": "La progresión de la semana se elige sola: se baraja el banco completo con una semilla derivada del número de ciclo y se recorre una por semana, cambiando los lunes. No se repite ninguna hasta agotar el banco, ni se repite la de la semana anterior al cerrar el ciclo.",
+  "ancla_semana": "2026-01-05",
+  "progresiones": [
+    {
+      "id": "I-V-vi-IV-C",
+      "nombre": "La rueda pop",
+      "familia": "pop",
+      "nivel": "inicial",
+      "tonica": "C",
+      "modo": "mayor",
+      "tonalidad": "Do mayor",
+      "grados": ["I", "V", "vi", "IV"],
+      "acordes": ["C", "G", "Am", "F"],
+      "tip": "Es la progresión más usada de la música popular. Mantén la mano derecha cerca de Mi–Sol–Do y deja que las voces se muevan lo mínimo posible entre acorde y acorde: casi no hay que levantar los dedos.",
+      "canciones": [
+        { "titulo": "Let It Be", "artista": "The Beatles", "nota": "En Do mayor: los mismos cuatro acordes" },
+        { "titulo": "No Woman, No Cry", "artista": "Bob Marley", "nota": "En Do mayor: idéntica" },
+        { "titulo": "With or Without You", "artista": "U2", "nota": "En Re mayor: Re – La – Sim – Sol" },
+        { "titulo": "Someone Like You", "artista": "Adele", "nota": "En La mayor, arranca por el I" },
+        { "titulo": "Don't Stop Believin'", "artista": "Journey", "nota": "El piano de la intro es esta rueda" }
+      ]
+    },
+    {
+      "id": "vi-IV-I-V-C",
+      "nombre": "La rueda melancólica",
+      "familia": "pop",
+      "nivel": "inicial",
+      "tonica": "C",
+      "modo": "mayor",
+      "tonalidad": "Do mayor (empieza en La menor)",
+      "grados": ["vi", "IV", "I", "V"],
+      "acordes": ["Am", "F", "C", "G"],
+      "tip": "Son los mismos cuatro acordes de la rueda pop, pero empezando por el vi. Cambia el carácter por completo: suena nostálgica aunque la tonalidad siga siendo Do mayor.",
+      "canciones": [
+        { "titulo": "Zombie", "artista": "The Cranberries", "nota": "Rueda base de toda la canción" },
+        { "titulo": "Sk8er Boi", "artista": "Avril Lavigne", "nota": "Misma rueda en el verso" },
+        { "titulo": "Bailando", "artista": "Enrique Iglesias", "nota": "Mismo giro, en otra tonalidad" },
+        { "titulo": "Vivir Mi Vida", "artista": "Marc Anthony", "nota": "Rueda completa desde el vi" },
+        { "titulo": "Save Tonight", "artista": "Eagle-Eye Cherry", "nota": "Lam – Fa – Do – Sol de principio a fin" }
+      ]
+    },
+    {
+      "id": "I-vi-IV-V-C",
+      "nombre": "Doo-wop de los cincuenta",
+      "familia": "pop",
+      "nivel": "inicial",
+      "tonica": "C",
+      "modo": "mayor",
+      "tonalidad": "Do mayor",
+      "grados": ["I", "vi", "IV", "V"],
+      "acordes": ["C", "Am", "F", "G"],
+      "tip": "La rueda de las baladas de los años cincuenta. Fíjate en que Do y Lam comparten dos notas: el movimiento entre los dos primeros acordes es de un solo dedo.",
+      "canciones": [
+        { "titulo": "Stand By Me", "artista": "Ben E. King", "nota": "En La mayor, misma rueda" },
+        { "titulo": "Every Breath You Take", "artista": "The Police", "nota": "I – vi – IV – V en el verso" },
+        { "titulo": "Earth Angel", "artista": "The Penguins", "nota": "Ejemplo de manual del doo-wop" },
+        { "titulo": "Perfect", "artista": "Ed Sheeran", "nota": "Misma rueda, en La bemol mayor" }
+      ]
+    },
+    {
+      "id": "I-IV-V-C",
+      "nombre": "Los tres acordes",
+      "familia": "rock",
+      "nivel": "inicial",
+      "tonica": "C",
+      "modo": "mayor",
+      "tonalidad": "Do mayor",
+      "grados": ["I", "IV", "V"],
+      "acordes": ["C", "F", "G"],
+      "tip": "Los tres pilares de la tonalidad. Si dominas estos tres acordes en una tonalidad puedes acompañar cientos de canciones. Practícalos primero sin ritmo, sólo el cambio limpio.",
+      "canciones": [
+        { "titulo": "La Bamba", "artista": "tradicional mexicano", "nota": "Los tres acordes en bucle, sin parar" },
+        { "titulo": "Twist and Shout", "artista": "The Beatles", "nota": "Misma base de tres acordes" },
+        { "titulo": "Wild Thing", "artista": "The Troggs", "nota": "I – IV – V con un IV extra" },
+        { "titulo": "Louie Louie", "artista": "The Kingsmen", "nota": "I – IV – V – IV en bucle" }
+      ]
+    },
+    {
+      "id": "I-IV-V-G",
+      "nombre": "Los tres acordes en Sol",
+      "familia": "rock",
+      "nivel": "inicial",
+      "tonica": "G",
+      "modo": "mayor",
+      "tonalidad": "Sol mayor",
+      "grados": ["I", "IV", "V"],
+      "acordes": ["G", "C", "D"],
+      "tip": "La misma progresión anterior, transportada. Tocar la misma rueda en varias tonalidades es lo que hace que dejes de memorizar posiciones y empieces a oír funciones.",
+      "canciones": [
+        { "titulo": "Knockin' on Heaven's Door", "artista": "Bob Dylan", "nota": "Gira sobre Sol, Re y Do" },
+        { "titulo": "Blowin' in the Wind", "artista": "Bob Dylan", "nota": "Los tres acordes, tempo de vals lento" }
+      ]
+    },
+    {
+      "id": "I-V-vi-IV-G",
+      "nombre": "La rueda pop en Sol",
+      "familia": "pop",
+      "nivel": "inicial",
+      "tonica": "G",
+      "modo": "mayor",
+      "tonalidad": "Sol mayor",
+      "grados": ["I", "V", "vi", "IV"],
+      "acordes": ["G", "D", "Em", "C"],
+      "tip": "La rueda pop en la tonalidad más cómoda para cantar en grupo. Compara la forma de la mano con la versión en Do: las funciones son las mismas, los dedos van a otro sitio.",
+      "canciones": [
+        { "titulo": "I'm Yours", "artista": "Jason Mraz", "nota": "Esta rueda de principio a fin" },
+        { "titulo": "Let It Be", "artista": "The Beatles", "nota": "Muchas versiones de karaoke la ponen en Sol" }
+      ]
+    },
+    {
+      "id": "I-V-vi-IV-D",
+      "nombre": "La rueda pop en Re",
+      "familia": "pop",
+      "nivel": "inicial",
+      "tonica": "D",
+      "modo": "mayor",
+      "tonalidad": "Re mayor",
+      "grados": ["I", "V", "vi", "IV"],
+      "acordes": ["D", "A", "Bm", "G"],
+      "tip": "Tercera tonalidad de la misma rueda. Aquí aparecen dos teclas negras en la armadura: buen momento para mirar dónde caen el fa sostenido y el do sostenido.",
+      "canciones": [
+        { "titulo": "With or Without You", "artista": "U2", "nota": "Tonalidad original de la canción" },
+        { "titulo": "Poker Face", "artista": "Lady Gaga", "nota": "Misma rueda en el estribillo" }
+      ]
+    },
+    {
+      "id": "I-V-vi-IV-F",
+      "nombre": "La rueda pop en Fa",
+      "familia": "pop",
+      "nivel": "inicial",
+      "tonica": "F",
+      "modo": "mayor",
+      "tonalidad": "Fa mayor",
+      "grados": ["I", "V", "vi", "IV"],
+      "acordes": ["F", "C", "Dm", "Bb"],
+      "tip": "La misma rueda con un bemol en la armadura. El Si bemol obliga a la mano izquierda a entrar en tecla negra: practica el salto Fa – Si bemol por separado.",
+      "canciones": [
+        { "titulo": "Africa", "artista": "Toto", "nota": "El estribillo gira sobre esta familia de acordes" },
+        { "titulo": "Someone Like You", "artista": "Adele", "nota": "Misma estructura, otra tonalidad" }
+      ]
+    },
+    {
+      "id": "I-IV-I-V-C",
+      "nombre": "Vals y ranchera",
+      "familia": "latino",
+      "nivel": "inicial",
+      "tonica": "C",
+      "modo": "mayor",
+      "tonalidad": "Do mayor",
+      "grados": ["I", "IV", "I", "V"],
+      "acordes": ["C", "F", "C", "G"],
+      "tip": "El esqueleto de miles de canciones tradicionales, valses y rancheras. El I aparece dos veces: es la progresión más estable del banco, ideal para acompañar cantando.",
+      "canciones": [
+        { "titulo": "Cielito Lindo", "artista": "tradicional mexicano", "nota": "Armonía básica del vals" },
+        { "titulo": "De Colores", "artista": "tradicional", "nota": "I – IV – I – V en toda la canción" }
+      ]
+    },
+    {
+      "id": "I-V-I-C",
+      "nombre": "Cadencia auténtica",
+      "familia": "clasico",
+      "nivel": "inicial",
+      "tonica": "C",
+      "modo": "mayor",
+      "tonalidad": "Do mayor",
+      "grados": ["I", "V", "I"],
+      "acordes": ["C", "G", "C"],
+      "tip": "La forma más básica de decir «esto termina aquí». El V tira hacia el I con una fuerza que se oye físicamente: toca el V y quédate en silencio para sentir cuánto pide resolver.",
+      "canciones": [
+        { "titulo": "Final de casi cualquier sinfonía", "artista": "repertorio clásico", "nota": "La cadencia con la que cierra el período clásico entero" }
+      ]
+    },
+    {
+      "id": "IV-I-C",
+      "nombre": "Cadencia plagal (Amén)",
+      "familia": "gospel",
+      "nivel": "inicial",
+      "tonica": "C",
+      "modo": "mayor",
+      "tonalidad": "Do mayor",
+      "grados": ["IV", "I"],
+      "acordes": ["F", "C"],
+      "tip": "La llaman «cadencia Amén» porque es con la que terminan los himnos. Resuelve igual que la auténtica pero sin tensión: suena a descanso, no a conclusión dramática.",
+      "canciones": [
+        { "titulo": "Amazing Grace", "artista": "himno tradicional", "nota": "Cierre plagal clásico" },
+        { "titulo": "Hey Jude", "artista": "The Beatles", "nota": "La coda final gira sobre el IV hacia el I" }
+      ]
+    },
+    {
+      "id": "V-vi-C",
+      "nombre": "Cadencia rota",
+      "familia": "clasico",
+      "nivel": "inicial",
+      "tonica": "C",
+      "modo": "mayor",
+      "tonalidad": "Do mayor",
+      "grados": ["V", "vi"],
+      "acordes": ["G", "Am"],
+      "tip": "El oído espera el I y llega el vi. Es la sorpresa armónica más antigua que existe. Úsala cuando quieras alargar una frase en vez de cerrarla.",
+      "canciones": [
+        { "titulo": "Ejercicio de audición", "artista": "—", "nota": "Toca V – I y después V – vi seguidos: la diferencia es inmediata" }
+      ]
+    },
+    {
+      "id": "I-vi-ii-V-C",
+      "nombre": "Turnaround clásico",
+      "familia": "jazz",
+      "nivel": "inicial",
+      "tonica": "C",
+      "modo": "mayor",
+      "tonalidad": "Do mayor",
+      "grados": ["I", "vi", "ii", "V"],
+      "acordes": ["C", "Am", "Dm", "G"],
+      "tip": "El giro que devuelve la música al principio. Los bajos bajan por terceras y luego saltan por cuartas: el movimiento más natural de toda la armonía tonal.",
+      "canciones": [
+        { "titulo": "Heart and Soul", "artista": "Hoagy Carmichael", "nota": "El dúo de piano que todo el mundo conoce" },
+        { "titulo": "Blue Moon", "artista": "Rodgers y Hart", "nota": "Estándar construido sobre este turnaround" }
+      ]
+    },
+    {
+      "id": "i-VI-III-VII-Bm",
+      "nombre": "La rueda menor del pop latino",
+      "familia": "latino",
+      "nivel": "inicial",
+      "tonica": "B",
+      "modo": "menor",
+      "tonalidad": "Si menor",
+      "grados": ["i", "VI", "III", "VII"],
+      "acordes": ["Bm", "G", "D", "A"],
+      "tip": "La rueda que sostiene buena parte del reggaetón y el pop latino actual. Es la rueda pop leída desde el menor relativo: mismos acordes, otro centro de gravedad.",
+      "canciones": [
+        { "titulo": "Despacito", "artista": "Luis Fonsi", "nota": "Esta rueda, exactamente en esta tonalidad" },
+        { "titulo": "Danza Kuduro", "artista": "Don Omar", "nota": "Mismo giro menor" },
+        { "titulo": "Havana", "artista": "Camila Cabello", "nota": "Rueda menor de cuatro acordes" }
+      ]
+    },
+    {
+      "id": "i-VII-VI-V-Am",
+      "nombre": "Cadencia andaluza",
+      "familia": "latino",
+      "nivel": "inicial",
+      "tonica": "A",
+      "modo": "menor",
+      "tonalidad": "La menor",
+      "grados": ["i", "VII", "VI", "V"],
+      "acordes": ["Am", "G", "F", "E"],
+      "tip": "El descenso del flamenco. El bajo baja por grados conjuntos hasta la dominante y ahí se queda tensando. Fíjate en que el último acorde es Mi mayor, no menor: ese sol sostenido es lo que le da el color español.",
+      "canciones": [
+        { "titulo": "Hit the Road Jack", "artista": "Ray Charles", "nota": "La cadencia andaluza en bucle" },
+        { "titulo": "Sultans of Swing", "artista": "Dire Straits", "nota": "Mismo descenso, en Re menor" },
+        { "titulo": "Stray Cat Strut", "artista": "Stray Cats", "nota": "Andaluza en Do menor" },
+        { "titulo": "Entre dos aguas", "artista": "Paco de Lucía", "nota": "El giro flamenco por excelencia" }
+      ]
+    },
+    {
+      "id": "I-bVII-IV-D",
+      "nombre": "Rock mixolidio",
+      "familia": "rock",
+      "nivel": "inicial",
+      "tonica": "D",
+      "modo": "mayor",
+      "tonalidad": "Re mayor (mixolidio)",
+      "grados": ["I", "bVII", "IV"],
+      "acordes": ["D", "C", "G"],
+      "tip": "El bVII no pertenece a la escala mayor: viene del modo mixolidio y es lo que hace que el rock suene a rock y no a himno. Escucha cómo desaparece la tensión de dominante.",
+      "canciones": [
+        { "titulo": "Sweet Home Alabama", "artista": "Lynyrd Skynyrd", "nota": "Re – Do – Sol de principio a fin" },
+        { "titulo": "Sympathy for the Devil", "artista": "The Rolling Stones", "nota": "Mismo giro mixolidio" },
+        { "titulo": "Sweet Child o' Mine", "artista": "Guns N' Roses", "nota": "El estribillo se apoya en este movimiento" }
+      ]
+    },
+    {
+      "id": "I-iii-IV-V-C",
+      "nombre": "Ascenso luminoso",
+      "familia": "pop",
+      "nivel": "inicial",
+      "tonica": "C",
+      "modo": "mayor",
+      "tonalidad": "Do mayor",
+      "grados": ["I", "iii", "IV", "V"],
+      "acordes": ["C", "Em", "F", "G"],
+      "tip": "El iii es el acorde más ambiguo de la tonalidad: comparte dos notas con el I y dos con el V. Aquí funciona como puente suave antes de que el IV y el V empujen hacia adelante.",
+      "canciones": [
+        { "titulo": "Rivers of Babylon", "artista": "Boney M.", "nota": "Mismo ascenso por grados" },
+        { "titulo": "Beautiful Girls", "artista": "Sean Kingston", "nota": "Construida sobre esta familia doo-wop" }
+      ]
+    },
+    {
+      "id": "I-IV-vi-V-C",
+      "nombre": "Balada de estadio",
+      "familia": "pop",
+      "nivel": "inicial",
+      "tonica": "C",
+      "modo": "mayor",
+      "tonalidad": "Do mayor",
+      "grados": ["I", "IV", "vi", "V"],
+      "acordes": ["C", "F", "Am", "G"],
+      "tip": "Variante de la rueda pop que retrasa el momento menor. Al colocar el vi en tercer lugar, el estribillo abre en mayor y se oscurece justo antes de resolver.",
+      "canciones": [
+        { "titulo": "She Will Be Loved", "artista": "Maroon 5", "nota": "Misma rueda, en Si bemol mayor" },
+        { "titulo": "Take On Me", "artista": "a-ha", "nota": "El estribillo gira sobre esta familia" }
+      ]
+    },
+    {
+      "id": "ii-V-I-C",
+      "nombre": "La cadencia del jazz",
+      "familia": "jazz",
+      "nivel": "intermedio",
+      "tonica": "C",
+      "modo": "mayor",
+      "tonalidad": "Do mayor",
+      "grados": ["ii7", "V7", "Imaj7"],
+      "acordes": ["Dm7", "G7", "Cmaj7"],
+      "tip": "La célula básica del repertorio de jazz: casi cualquier estándar es una cadena de ii–V–I en distintas tonalidades. Practica el enlace fijándote en que el fa baja a mi y el si sube a do.",
+      "canciones": [
+        { "titulo": "Autumn Leaves", "artista": "estándar de jazz", "nota": "Encadena ii–V–I mayores y menores" },
+        { "titulo": "Fly Me to the Moon", "artista": "Bart Howard", "nota": "Círculo de cuartas lleno de ii–V–I" }
+      ]
+    },
+    {
+      "id": "ii-V-I-F",
+      "nombre": "La cadencia del jazz en Fa",
+      "familia": "jazz",
+      "nivel": "intermedio",
+      "tonica": "F",
+      "modo": "mayor",
+      "tonalidad": "Fa mayor",
+      "grados": ["ii7", "V7", "Imaj7"],
+      "acordes": ["Gm7", "C7", "Fmaj7"],
+      "tip": "La misma cadencia, un tono y medio más abajo. El objetivo es tocarla en las doce tonalidades sin pensar: empieza por estas dos y añade una nueva cada semana.",
+      "canciones": [
+        { "titulo": "Misty", "artista": "Erroll Garner", "nota": "Estándar en Fa, lleno de ii–V" },
+        { "titulo": "The Girl from Ipanema", "artista": "Antônio Carlos Jobim", "nota": "La sección A vive en Fa" }
+      ]
+    },
+    {
+      "id": "ii-V-I-Bb",
+      "nombre": "La cadencia del jazz en Si bemol",
+      "familia": "jazz",
+      "nivel": "intermedio",
+      "tonica": "Bb",
+      "modo": "mayor",
+      "tonalidad": "Si bemol mayor",
+      "grados": ["ii7", "V7", "Imaj7"],
+      "acordes": ["Cm7", "F7", "Bbmaj7"],
+      "tip": "Si bemol es la tonalidad de los vientos, así que media historia del jazz está aquí. Con dos bemoles la mano cae de forma natural sobre las teclas negras: aprovecha esa posición.",
+      "canciones": [
+        { "titulo": "Take the A Train", "artista": "Billy Strayhorn", "nota": "Estándar en Do que se mueve por este terreno" },
+        { "titulo": "Anthropology", "artista": "Charlie Parker", "nota": "Rhythm changes en Si bemol" }
+      ]
+    },
+    {
+      "id": "iim7b5-V7-i-Am",
+      "nombre": "ii–V–i menor",
+      "familia": "jazz",
+      "nivel": "intermedio",
+      "tonica": "A",
+      "modo": "menor",
+      "tonalidad": "La menor",
+      "grados": ["iiø7", "V7", "i"],
+      "acordes": ["Bm7b5", "E7", "Am"],
+      "tip": "La versión menor de la cadencia. El ii se vuelve semidisminuido y el V lleva un sol sostenido prestado de la menor armónica. Ese sol sostenido es toda la tensión del giro.",
+      "canciones": [
+        { "titulo": "Autumn Leaves", "artista": "estándar de jazz", "nota": "Alterna ii–V–I mayor con este ii–V–i menor" },
+        { "titulo": "Summertime", "artista": "George Gershwin", "nota": "Cadencia menor recurrente" }
+      ]
+    },
+    {
+      "id": "vi-ii-V-I-C",
+      "nombre": "Círculo de cuartas",
+      "familia": "jazz",
+      "nivel": "intermedio",
+      "tonica": "C",
+      "modo": "mayor",
+      "tonalidad": "Do mayor",
+      "grados": ["vi", "ii", "V", "I"],
+      "acordes": ["Am", "Dm", "G", "C"],
+      "tip": "Cada acorde está una cuarta por encima del anterior. Es el motor de la armonía tonal: si escuchas un bajo saltando así, casi siempre estás dentro de un círculo de cuartas.",
+      "canciones": [
+        { "titulo": "I Will Survive", "artista": "Gloria Gaynor", "nota": "Círculo de cuartas completo" },
+        { "titulo": "Fly Me to the Moon", "artista": "Bart Howard", "nota": "El estándar de círculo por excelencia" }
+      ]
+    },
+    {
+      "id": "iii-vi-ii-V-I-C",
+      "nombre": "Círculo largo",
+      "familia": "jazz",
+      "nivel": "intermedio",
+      "tonica": "C",
+      "modo": "mayor",
+      "tonalidad": "Do mayor",
+      "grados": ["iii", "vi", "ii", "V", "I"],
+      "acordes": ["Em", "Am", "Dm", "G", "C"],
+      "tip": "El círculo anterior con un eslabón más. Cinco acordes seguidos por cuartas: es el mejor ejercicio que existe para automatizar el enlace de voces con poco movimiento.",
+      "canciones": [
+        { "titulo": "I Will Survive", "artista": "Gloria Gaynor", "nota": "Recorre el círculo entero" },
+        { "titulo": "Still Got the Blues", "artista": "Gary Moore", "nota": "Círculo largo en menor" }
+      ]
+    },
+    {
+      "id": "I-VI7-ii-V-C",
+      "nombre": "Turnaround con dominante secundaria",
+      "familia": "jazz",
+      "nivel": "intermedio",
+      "tonica": "C",
+      "modo": "mayor",
+      "tonalidad": "Do mayor",
+      "grados": ["I", "VI7", "ii", "V"],
+      "acordes": ["C", "A7", "Dm", "G"],
+      "tip": "El vi se convierte en La mayor con séptima. Ese do sostenido no pertenece a Do mayor: es una dominante prestada que empuja al Rem con mucha más fuerza que el Lam.",
+      "canciones": [
+        { "titulo": "Rhythm changes", "artista": "familia de estándares", "nota": "Base armónica de cientos de temas de bebop" },
+        { "titulo": "Five Foot Two, Eyes of Blue", "artista": "estándar tradicional", "nota": "Cadena de dominantes secundarias" }
+      ]
+    },
+    {
+      "id": "blues-12-C",
+      "nombre": "Blues de doce compases",
+      "familia": "blues",
+      "nivel": "intermedio",
+      "tonica": "C",
+      "modo": "mayor",
+      "tonalidad": "Do mayor (blues)",
+      "grados": ["I7", "IV7", "I7", "I7", "IV7", "IV7", "I7", "I7", "V7", "IV7", "I7", "V7"],
+      "acordes": ["C7", "F7", "C7", "C7", "F7", "F7", "C7", "C7", "G7", "F7", "C7", "G7"],
+      "tip": "La forma más repetida de la música del siglo XX. Doce compases, tres acordes, todos con séptima. Cuenta los compases en voz alta mientras tocas hasta que la forma se te meta en el cuerpo.",
+      "canciones": [
+        { "titulo": "Hound Dog", "artista": "Big Mama Thornton / Elvis Presley", "nota": "Blues de doce compases de manual" },
+        { "titulo": "Johnny B. Goode", "artista": "Chuck Berry", "nota": "Doce compases en Si bemol" },
+        { "titulo": "Rock Around the Clock", "artista": "Bill Haley", "nota": "Misma forma, tempo de rock and roll" }
+      ]
+    },
+    {
+      "id": "blues-12-quickchange-G",
+      "nombre": "Blues con quick change",
+      "familia": "blues",
+      "nivel": "intermedio",
+      "tonica": "G",
+      "modo": "mayor",
+      "tonalidad": "Sol mayor (blues)",
+      "grados": ["I7", "IV7", "I7", "I7", "IV7", "IV7", "I7", "I7", "V7", "IV7", "I7", "V7"],
+      "acordes": ["G7", "C7", "G7", "G7", "C7", "C7", "G7", "G7", "D7", "C7", "G7", "D7"],
+      "tip": "El «quick change» es ese IV que aparece en el compás 2 en vez de esperar al 5. Es el detalle que separa un blues plano de uno que respira. Compáralo con la versión anterior.",
+      "canciones": [
+        { "titulo": "Sweet Home Chicago", "artista": "Robert Johnson", "nota": "Blues con quick change clásico" },
+        { "titulo": "Pride and Joy", "artista": "Stevie Ray Vaughan", "nota": "Doce compases con el IV adelantado" }
+      ]
+    },
+    {
+      "id": "blues-menor-Am",
+      "nombre": "Blues menor",
+      "familia": "blues",
+      "nivel": "intermedio",
+      "tonica": "A",
+      "modo": "menor",
+      "tonalidad": "La menor (blues)",
+      "grados": ["i7", "i7", "i7", "i7", "iv7", "iv7", "i7", "i7", "VI7", "V7", "i7", "V7"],
+      "acordes": ["Am7", "Am7", "Am7", "Am7", "Dm7", "Dm7", "Am7", "Am7", "F7", "E7", "Am7", "E7"],
+      "tip": "Misma forma de doce compases, carácter opuesto. La pareja Fa7 – Mi7 de los compases 9 y 10 es el momento más dramático: el bajo baja un semitono y todo se tensa.",
+      "canciones": [
+        { "titulo": "The Thrill Is Gone", "artista": "B.B. King", "nota": "El blues menor más conocido" },
+        { "titulo": "Black Magic Woman", "artista": "Santana", "nota": "Blues menor con sabor latino" }
+      ]
+    },
+    {
+      "id": "pachelbel-D",
+      "nombre": "Canon de Pachelbel",
+      "familia": "clasico",
+      "nivel": "intermedio",
+      "tonica": "D",
+      "modo": "mayor",
+      "tonalidad": "Re mayor",
+      "grados": ["I", "V", "vi", "iii", "IV", "I", "IV", "V"],
+      "acordes": ["D", "A", "Bm", "F#m", "G", "D", "G", "A"],
+      "tip": "Ocho acordes con un bajo que baja casi escalonadamente. Es el ostinato más reciclado de la historia: tócalo con la mano izquierda sola primero, para oír la línea descendente.",
+      "canciones": [
+        { "titulo": "Canon en Re", "artista": "Johann Pachelbel", "nota": "El original, sobre bajo obstinado" },
+        { "titulo": "Basket Case", "artista": "Green Day", "nota": "La misma secuencia a toda velocidad" },
+        { "titulo": "Go West", "artista": "Pet Shop Boys / Village People", "nota": "Pachelbel en versión disco" }
+      ]
+    },
+    {
+      "id": "bajo-descendente-C",
+      "nombre": "Bajo descendente",
+      "familia": "pop",
+      "nivel": "intermedio",
+      "tonica": "C",
+      "modo": "mayor",
+      "tonalidad": "Do mayor",
+      "grados": ["I", "V⁶", "vi", "vi⁶", "IV"],
+      "acordes": ["C", "G/B", "Am", "Am/G", "F"],
+      "tip": "Aquí lo importante no son los acordes sino el bajo: do, si, la, sol, fa, bajando uno a uno. Toca sólo la mano izquierda y canta la línea: eso es lo que el oyente reconoce.",
+      "canciones": [
+        { "titulo": "A Whiter Shade of Pale", "artista": "Procol Harum", "nota": "Bajo descendente de principio a fin" },
+        { "titulo": "Let It Be", "artista": "The Beatles", "nota": "El puente usa este descenso" },
+        { "titulo": "Stairway to Heaven", "artista": "Led Zeppelin", "nota": "La intro es un descenso cromático emparentado" }
+      ]
+    },
+    {
+      "id": "I-III-IV-iv-G",
+      "nombre": "El giro de Creep",
+      "familia": "rock",
+      "nivel": "intermedio",
+      "tonica": "G",
+      "modo": "mayor",
+      "tonalidad": "Sol mayor",
+      "grados": ["I", "III", "IV", "iv"],
+      "acordes": ["G", "B", "C", "Cm"],
+      "tip": "Dos préstamos en cuatro acordes: el III mayor (con re sostenido) y el iv menor (con mi bemol). Ese iv al final es el efecto más eficaz del pop para volver el estribillo agridulce.",
+      "canciones": [
+        { "titulo": "Creep", "artista": "Radiohead", "nota": "Estos cuatro acordes, sin cambiar, toda la canción" },
+        { "titulo": "Space Oddity", "artista": "David Bowie", "nota": "Usa el mismo préstamo de iv menor" }
+      ]
+    },
+    {
+      "id": "i-III-VII-IV-Em",
+      "nombre": "Rueda modal de guitarra",
+      "familia": "rock",
+      "nivel": "intermedio",
+      "tonica": "E",
+      "modo": "menor",
+      "tonalidad": "Mi menor (dórico)",
+      "grados": ["i", "III", "VII", "IV"],
+      "acordes": ["Em", "G", "D", "A"],
+      "tip": "El La mayor al final no es de Mi menor natural: viene del modo dórico. Es lo que hace que esta rueda suene abierta y no triste. Compárala con Lam en ese lugar.",
+      "canciones": [
+        { "titulo": "Wonderwall", "artista": "Oasis", "nota": "Familia armónica del verso" },
+        { "titulo": "Mad World", "artista": "Tears for Fears / Gary Jules", "nota": "Rueda menor con el mismo color" }
+      ]
+    },
+    {
+      "id": "I-V-vi-iii-IV-C",
+      "nombre": "Rueda pop extendida",
+      "familia": "pop",
+      "nivel": "intermedio",
+      "tonica": "C",
+      "modo": "mayor",
+      "tonalidad": "Do mayor",
+      "grados": ["I", "V", "vi", "iii", "IV"],
+      "acordes": ["C", "G", "Am", "Em", "F"],
+      "tip": "Es la rueda pop con el iii intercalado: cinco acordes en vez de cuatro. Ese quinto acorde rompe la simetría de cuatro compases y hace que la frase suene menos previsible.",
+      "canciones": [
+        { "titulo": "Canon en Re", "artista": "Johann Pachelbel", "nota": "Primeros cinco acordes del ostinato" },
+        { "titulo": "Memories", "artista": "Maroon 5", "nota": "Reciclado directo del Canon" }
+      ]
+    },
+    {
+      "id": "i-iv-i-V-Am",
+      "nombre": "Menor tradicional",
+      "familia": "clasico",
+      "nivel": "intermedio",
+      "tonica": "A",
+      "modo": "menor",
+      "tonalidad": "La menor",
+      "grados": ["i", "iv", "i", "V7"],
+      "acordes": ["Am", "Dm", "Am", "E7"],
+      "tip": "El equivalente menor de «los tres acordes». El E7 final trae el sol sostenido de la escala menor armónica: sin él la cadencia no cierra, se queda flotando.",
+      "canciones": [
+        { "titulo": "El cóndor pasa", "artista": "Daniel Alomía Robles", "nota": "Armonía menor tradicional" },
+        { "titulo": "House of the Rising Sun", "artista": "The Animals", "nota": "Familia menor con dominante prestada" }
+      ]
+    },
+    {
+      "id": "I-ii-iii-IV-C",
+      "nombre": "Escala armonizada",
+      "familia": "clasico",
+      "nivel": "intermedio",
+      "tonica": "C",
+      "modo": "mayor",
+      "tonalidad": "Do mayor",
+      "grados": ["I", "ii", "iii", "IV"],
+      "acordes": ["C", "Dm", "Em", "F"],
+      "tip": "Cuatro acordes subiendo por grados conjuntos. Más que una progresión de repertorio es un ejercicio: te enseña de un vistazo cuáles grados son mayores y cuáles menores.",
+      "canciones": [
+        { "titulo": "Ejercicio de armonización", "artista": "—", "nota": "Continúa: V, vi, vii° y vuelta al I" }
+      ]
+    },
+    {
+      "id": "I-Imaj7-I7-IV-C",
+      "nombre": "Línea cromática interna",
+      "familia": "pop",
+      "nivel": "intermedio",
+      "tonica": "C",
+      "modo": "mayor",
+      "tonalidad": "Do mayor",
+      "grados": ["I", "Imaj7", "I7", "IV"],
+      "acordes": ["C", "Cmaj7", "C7", "F"],
+      "tip": "El bajo no se mueve: lo que baja es una voz interna, do – si – si bemol – la. Toda la progresión es un solo dedo descendiendo. Es el truco de armonía más rentable que puedes aprender.",
+      "canciones": [
+        { "titulo": "Something", "artista": "The Beatles", "nota": "La intro es exactamente este descenso" },
+        { "titulo": "Michelle", "artista": "The Beatles", "nota": "Mismo recurso de voz interna" }
+      ]
+    },
+    {
+      "id": "I-V6-vi-IV-C",
+      "nombre": "Rueda pop con bajo escalonado",
+      "familia": "pop",
+      "nivel": "intermedio",
+      "tonica": "C",
+      "modo": "mayor",
+      "tonalidad": "Do mayor",
+      "grados": ["I", "V⁶", "vi", "IV"],
+      "acordes": ["C", "G/B", "Am", "F"],
+      "tip": "La rueda pop de siempre, pero con el Sol en primera inversión. El bajo hace do – si – la – fa en vez de saltar: el mismo material armónico suena mucho más ligado.",
+      "canciones": [
+        { "titulo": "Don't Stop Believin'", "artista": "Journey", "nota": "El piano toca justo esta versión con bajo escalonado" },
+        { "titulo": "Someone Like You", "artista": "Adele", "nota": "El arpegio de piano usa el mismo recurso" }
+      ]
+    },
+    {
+      "id": "bVI-bVII-I-C",
+      "nombre": "Cadencia épica",
+      "familia": "rock",
+      "nivel": "intermedio",
+      "tonica": "C",
+      "modo": "mayor",
+      "tonalidad": "Do mayor (préstamo modal)",
+      "grados": ["bVI", "bVII", "I"],
+      "acordes": ["Ab", "Bb", "C"],
+      "tip": "Dos acordes prestados del modo menor subiendo hacia el I. Es la cadencia de las bandas sonoras y del rock épico: llega al tono sin usar la dominante, por eso suena tan monumental.",
+      "canciones": [
+        { "titulo": "Final de banda sonora", "artista": "repertorio de cine", "nota": "Recurso habitual para cerrar en grande" },
+        { "titulo": "Star Wars (tema principal)", "artista": "John Williams", "nota": "Usa este tipo de ascenso modal" }
+      ]
+    },
+    {
+      "id": "IV-V-iii-vi-C",
+      "nombre": "Royal road",
+      "familia": "pop",
+      "nivel": "intermedio",
+      "tonica": "C",
+      "modo": "mayor",
+      "tonalidad": "Do mayor",
+      "grados": ["IV", "V", "iii", "vi"],
+      "acordes": ["F", "G", "Em", "Am"],
+      "tip": "En Japón la llaman «la progresión del camino real» y aparece en casi todo el city pop y el anime. La sorpresa está en el tercer acorde: esperas el I y llega el iii.",
+      "canciones": [
+        { "titulo": "Plastic Love", "artista": "Mariya Takeuchi", "nota": "City pop construido sobre este giro" },
+        { "titulo": "Temas de anime", "artista": "repertorio japonés", "nota": "Progresión omnipresente en openings" }
+      ]
+    },
+    {
+      "id": "I-IV-bVII-IV-C",
+      "nombre": "Vamp mixolidio",
+      "familia": "rock",
+      "nivel": "intermedio",
+      "tonica": "C",
+      "modo": "mayor",
+      "tonalidad": "Do mayor (mixolidio)",
+      "grados": ["I", "IV", "bVII", "IV"],
+      "acordes": ["C", "F", "Bb", "F"],
+      "tip": "Un vamp de dos compases que no va a ninguna parte: esa es la gracia. Sirve para improvisar encima sin preocuparte de resolver. Usa la escala de Do mixolidio (con si bemol).",
+      "canciones": [
+        { "titulo": "Gloria", "artista": "Them / Van Morrison", "nota": "Vamp de tres acordes en bucle" },
+        { "titulo": "Hey Joe", "artista": "Jimi Hendrix", "nota": "Ciclo modal ascendente emparentado" }
+      ]
+    },
+    {
+      "id": "Imaj7-VI7-ii7-V7-C",
+      "nombre": "Turnaround de jazz",
+      "familia": "jazz",
+      "nivel": "avanzado",
+      "tonica": "C",
+      "modo": "mayor",
+      "tonalidad": "Do mayor",
+      "grados": ["Imaj7", "VI7", "ii7", "V7"],
+      "acordes": ["Cmaj7", "A7", "Dm7", "G7"],
+      "tip": "El turnaround estándar con el que termina cada chorus. Todos los acordes llevan séptima, así que las voces internas se enlazan casi solas: busca las notas comunes antes de tocarlo a tempo.",
+      "canciones": [
+        { "titulo": "I Got Rhythm", "artista": "George Gershwin", "nota": "Los dos últimos compases de la sección A" },
+        { "titulo": "Blue Bossa", "artista": "Kenny Dorham", "nota": "Mismo tipo de giro de cierre" }
+      ]
+    },
+    {
+      "id": "iii7-VI7-ii7-V7-C",
+      "nombre": "Turnaround por terceras",
+      "familia": "jazz",
+      "nivel": "avanzado",
+      "tonica": "C",
+      "modo": "mayor",
+      "tonalidad": "Do mayor",
+      "grados": ["iii7", "VI7", "ii7", "V7"],
+      "acordes": ["Em7", "A7", "Dm7", "G7"],
+      "tip": "Es el turnaround anterior sustituyendo el I por el iii. Suena más móvil porque nunca llegas a pisar la tónica: el chorus se enlaza con el siguiente sin costura.",
+      "canciones": [
+        { "titulo": "All of Me", "artista": "Gerald Marks y Seymour Simons", "nota": "Cadena de dominantes secundarias" },
+        { "titulo": "Rhythm changes", "artista": "familia de estándares", "nota": "Variante habitual del turnaround" }
+      ]
+    },
+    {
+      "id": "bossa-F",
+      "nombre": "Giro de bossa nova",
+      "familia": "jazz",
+      "nivel": "avanzado",
+      "tonica": "F",
+      "modo": "mayor",
+      "tonalidad": "Fa mayor",
+      "grados": ["Imaj7", "II7", "iim7", "V7"],
+      "acordes": ["Fmaj7", "G7", "Gm7", "C7"],
+      "tip": "El II7 es un Sol mayor dentro de Fa mayor: trae un si natural que no pertenece a la tonalidad y después se ablanda volviéndose Solm7. Ese vaivén mayor–menor es el sonido de la bossa.",
+      "canciones": [
+        { "titulo": "The Girl from Ipanema", "artista": "Antônio Carlos Jobim", "nota": "Sección A, tal cual" },
+        { "titulo": "Wave", "artista": "Antônio Carlos Jobim", "nota": "Mismo lenguaje armónico" }
+      ]
+    },
+    {
+      "id": "blues-jazz-F",
+      "nombre": "Blues de jazz",
+      "familia": "jazz",
+      "nivel": "avanzado",
+      "tonica": "F",
+      "modo": "mayor",
+      "tonalidad": "Fa mayor (blues)",
+      "grados": ["I7", "IV7", "I7", "v7", "IV7", "#IVdim", "I7", "VI7", "ii7", "V7", "I7", "V7"],
+      "acordes": ["F7", "Bb7", "F7", "Cm7", "Bb7", "Bdim7", "F7", "D7", "Gm7", "C7", "F7", "C7"],
+      "tip": "El blues de doce compases rellenado con el lenguaje del bebop: un ii–V en el compás 4, un disminuido de paso en el 6 y un turnaround completo al final. Compáralo con el blues sencillo para ver dónde se añadió cada acorde.",
+      "canciones": [
+        { "titulo": "Billie's Bounce", "artista": "Charlie Parker", "nota": "Blues de jazz en Fa" },
+        { "titulo": "Now's the Time", "artista": "Charlie Parker", "nota": "Misma forma, mismo tono" }
+      ]
+    },
+    {
+      "id": "rhythm-changes-Bb",
+      "nombre": "Rhythm changes (sección A)",
+      "familia": "jazz",
+      "nivel": "avanzado",
+      "tonica": "Bb",
+      "modo": "mayor",
+      "tonalidad": "Si bemol mayor",
+      "grados": ["I", "VI7", "ii7", "V7", "iii7", "VI7", "ii7", "V7"],
+      "acordes": ["Bb", "G7", "Cm7", "F7", "Dm7", "G7", "Cm7", "F7"],
+      "tip": "Ocho compases que sostienen medio repertorio de bebop. Son dos turnarounds encadenados: uno desde el I y otro desde el iii. A tempo rápido sólo funciona si los voicings se mueven poco.",
+      "canciones": [
+        { "titulo": "I Got Rhythm", "artista": "George Gershwin", "nota": "El origen de toda la familia" },
+        { "titulo": "Oleo", "artista": "Sonny Rollins", "nota": "Rhythm changes en Si bemol" },
+        { "titulo": "Anthropology", "artista": "Charlie Parker", "nota": "Misma armonía, melodía nueva" }
+      ]
+    },
+    {
+      "id": "backdoor-C",
+      "nombre": "Cadencia de puerta trasera",
+      "familia": "jazz",
+      "nivel": "avanzado",
+      "tonica": "C",
+      "modo": "mayor",
+      "tonalidad": "Do mayor",
+      "grados": ["IVmaj7", "ivm7", "bVII7", "Imaj7"],
+      "acordes": ["Fmaj7", "Fm7", "Bb7", "Cmaj7"],
+      "tip": "Llegas al I sin pasar por el V: entras «por la puerta de atrás», desde el bVII7. El truco está en el la bemol del Fam7, que baja hasta el sol del acorde final.",
+      "canciones": [
+        { "titulo": "Creep", "artista": "Radiohead", "nota": "El iv menor prestado, misma idea" },
+        { "titulo": "Just the Two of Us", "artista": "Grover Washington Jr. y Bill Withers", "nota": "Lenguaje de préstamos modales" }
+      ]
+    },
+    {
+      "id": "gospel-C",
+      "nombre": "Giro de gospel",
+      "familia": "gospel",
+      "nivel": "avanzado",
+      "tonica": "C",
+      "modo": "mayor",
+      "tonalidad": "Do mayor",
+      "grados": ["I", "I7", "IV", "#IVdim", "I⁶₄", "VI7", "ii7", "V7"],
+      "acordes": ["C", "C7", "F", "F#dim7", "C/G", "A7", "Dm7", "G7"],
+      "tip": "El recorrido completo del piano de iglesia. Fíjate en el bajo: do, do, fa, fa sostenido, sol — sube cromáticamente hasta la dominante y ahí se queda. Toca sólo la izquierda para oírlo.",
+      "canciones": [
+        { "titulo": "Repertorio de gospel tradicional", "artista": "—", "nota": "Giro estándar para cerrar un himno" },
+        { "titulo": "Oh, Happy Day", "artista": "Edwin Hawkins Singers", "nota": "Mismo vocabulario armónico" }
+      ]
+    },
+    {
+      "id": "vamp-dorico-Am",
+      "nombre": "Vamp dórico",
+      "familia": "modal",
+      "nivel": "avanzado",
+      "tonica": "A",
+      "modo": "menor",
+      "tonalidad": "La dórico",
+      "grados": ["i7", "IV7"],
+      "acordes": ["Am7", "D7"],
+      "tip": "Dos acordes y nada más: no hay cadencia, no hay resolución, sólo color modal. Improvisa encima con la escala de La dórico (La menor con fa natural) y escucha cómo ese fa natural lo cambia todo.",
+      "canciones": [
+        { "titulo": "Oye Como Va", "artista": "Tito Puente / Santana", "nota": "Lam7 – Re7 en bucle, toda la canción" },
+        { "titulo": "So What", "artista": "Miles Davis", "nota": "Jazz modal sobre un solo acorde dórico" },
+        { "titulo": "Evil Ways", "artista": "Santana", "nota": "Mismo vamp menor" }
+      ]
+    },
+    {
+      "id": "hotel-california-Bm",
+      "nombre": "El descenso de Hotel California",
+      "familia": "rock",
+      "nivel": "avanzado",
+      "tonica": "B",
+      "modo": "menor",
+      "tonalidad": "Si menor",
+      "grados": ["i", "V", "VII", "IV", "VI", "III", "iv", "V"],
+      "acordes": ["Bm", "F#", "A", "E", "G", "D", "Em", "F#"],
+      "tip": "Ocho acordes que mezclan Si menor natural y armónica. La secuencia nunca se estanca porque cada acorde comparte notas con el siguiente. Apréndela en bloques de dos.",
+      "canciones": [
+        { "titulo": "Hotel California", "artista": "Eagles", "nota": "La secuencia completa, en Si menor" }
+      ]
+    },
+    {
+      "id": "sustitucion-tritonal-C",
+      "nombre": "Sustitución tritonal",
+      "familia": "jazz",
+      "nivel": "avanzado",
+      "tonica": "C",
+      "modo": "mayor",
+      "tonalidad": "Do mayor",
+      "grados": ["ii7", "bII7", "Imaj7"],
+      "acordes": ["Dm7", "Db7", "Cmaj7"],
+      "tip": "El Sol7 del ii–V–I se cambia por Re bemol 7, que está a distancia de tritono. Suena a otra cosa pero funciona igual, porque ambos acordes comparten las dos notas que crean la tensión. El bajo baja cromáticamente: re, re bemol, do.",
+      "canciones": [
+        { "titulo": "Lady Bird", "artista": "Tadd Dameron", "nota": "Cierra con una sustitución tritonal célebre" },
+        { "titulo": "The Girl from Ipanema", "artista": "Antônio Carlos Jobim", "nota": "El puente usa dominantes sustituidas" }
+      ]
+    }
+  ]
+}

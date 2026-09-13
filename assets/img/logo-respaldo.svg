@@ -1,0 +1,31 @@
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sala Musicar">
+  <title>Sala Musicar</title>
+  <!-- Versión suelta del logo, con los colores fijos del original: disco marfil
+       y grafismo oscuro. Se usa como icono de pestaña y para compartir.
+       La versión que se ve dentro de la web se genera en assets/js/marca.js,
+       que además la adapta al modo claro o al oscuro. -->
+  <circle cx="60" cy="60" r="60" fill="#F2EDE2"/>
+  <g transform="rotate(-7 60 39)" stroke="#14120E" fill="none">
+    <rect x="28" y="24" width="64" height="30" rx="2" stroke-width="2.4"/>
+    <line x1="36" y1="24" x2="36" y2="54" stroke-width="1.6"/>
+    <line x1="44" y1="24" x2="44" y2="54" stroke-width="1.6"/>
+    <line x1="52" y1="24" x2="52" y2="54" stroke-width="1.6"/>
+    <line x1="60" y1="24" x2="60" y2="54" stroke-width="1.6"/>
+    <line x1="68" y1="24" x2="68" y2="54" stroke-width="1.6"/>
+    <line x1="76" y1="24" x2="76" y2="54" stroke-width="1.6"/>
+    <line x1="84" y1="24" x2="84" y2="54" stroke-width="1.6"/>
+    <g fill="#14120E" stroke="none">
+      <rect x="33.4" y="23.5" width="5.2" height="18" rx="1.4"/>
+      <rect x="41.4" y="23.5" width="5.2" height="18" rx="1.4"/>
+      <rect x="57.4" y="23.5" width="5.2" height="18" rx="1.4"/>
+      <rect x="65.4" y="23.5" width="5.2" height="18" rx="1.4"/>
+      <rect x="73.4" y="23.5" width="5.2" height="18" rx="1.4"/>
+    </g>
+  </g>
+  <text x="60" y="82" text-anchor="middle" fill="#14120E" dx="2.3"
+        font-family="Montserrat, Helvetica, Arial, sans-serif" font-size="10"
+        font-weight="500" letter-spacing="4.6">SALA</text>
+  <text x="60" y="103" text-anchor="middle" fill="#14120E"
+        font-family="Montserrat, Helvetica, Arial, sans-serif" font-size="21"
+        font-weight="800" letter-spacing="0.4">MUSICAR</text>
+</svg>
