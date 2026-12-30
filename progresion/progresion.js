@@ -144,6 +144,7 @@
     montarAcordes();
     montarTeclado();
     montarCanciones();
+    window.Hoja.montar(actual, resuelta, esDeLaSemana ? $("kicker").textContent : "Progresión de acordes");
     marcarBancoActivo();
     verAcorde(0);
   }
@@ -304,6 +305,8 @@
     });
 
     $("uno").addEventListener("click", function () { tocar(idx, 2.2); });
+
+    $("imprimir").addEventListener("click", function () { detener(); window.Hoja.imprimir(); });
   }
 
   /* ---------- explorador del banco ---------- */

@@ -40,6 +40,12 @@ Y **dos formas de responder**, con el selector que está justo encima del teclad
 teclado resaltado, reproducción del ciclo con tempo ajustable y canciones que la usan.
 La progresión **cambia sola cada lunes** y se puede explorar el banco entero desde la propia página.
 
+El botón **«Imprimir o guardar en PDF»** abre la impresión del navegador con una hoja preparada para
+papel: la explicación de la progresión, cada acorde dibujado en el teclado con las dos manos y sus
+dedos, y las canciones. Sirve para la progresión que esté abierta, sea o no la de la semana, y sale
+en claro aunque la página esté en modo oscuro. Las manos se distinguen también por la forma
+(círculo y cuadrado), así que se entiende impresa en blanco y negro.
+
 ## Estructura
 
 ```
@@ -60,6 +66,7 @@ pruebas/
   decisor.js               pruebas de la lógica del micrófono (node pruebas/decisor.js)
 progresion/
   index.html  progresion.css  progresion.js
+  hoja.css  hoja.js        la hoja para imprimir o guardar en PDF
 assets/img/
   logo.png                 el logo de la sala
   logo-respaldo.svg        dibujo de respaldo, por si faltara el logo

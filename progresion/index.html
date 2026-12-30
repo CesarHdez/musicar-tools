@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="../assets/css/base.css">
 <link rel="stylesheet" href="../assets/css/keyboard.css">
 <link rel="stylesheet" href="./progresion.css">
+<link rel="stylesheet" href="./hoja.css">
 <script>
 (function(){try{
   var g=localStorage.getItem('musicar:tema');
@@ -53,6 +54,10 @@
       <input type="range" id="bpm" min="40" max="140" value="72" step="2" aria-label="Tempo en pulsaciones por minuto">
     </div>
 
+    <div class="acciones">
+      <button class="btn" id="imprimir">Imprimir o guardar en PDF</button>
+    </div>
+
     <h3>Canciones sobre esta progresión</h3>
     <ul class="lista songs" id="songs"></ul>
 
@@ -87,6 +92,9 @@
   La progresión cambia sola cada lunes. Puedes abrir cualquier otra desde «Explorar todo el banco».
 </footer>
 
+<!-- La hoja para imprimir: la rellena hoja.js y sólo se ve al imprimir. -->
+<div id="hoja"></div>
+
 <script src="../assets/js/store.js"></script>
 <script src="../assets/js/tema.js"></script>
 <script src="../assets/js/marca.js"></script>
@@ -94,6 +102,7 @@
 <script src="../assets/js/theory.js"></script>
 <script src="../assets/js/audio.js"></script>
 <script src="../assets/js/keyboard.js"></script>
+<script src="./hoja.js"></script>
 <script src="./progresion.js"></script>
 </body>
 </html>
