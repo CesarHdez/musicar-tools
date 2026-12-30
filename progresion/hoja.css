@@ -36,7 +36,7 @@
   h3 .h-grado { margin-left: 2mm; white-space: nowrap; letter-spacing: 0; }
 
   .h-acorde { display: grid; grid-template-columns: 43mm 1fr; gap: 5mm; align-items: center;
-    padding: 1.8mm 0; border-bottom: .2mm solid #DED7C7; break-inside: avoid; }
+    padding: 1.3mm 0; border-bottom: .2mm solid #DED7C7; break-inside: avoid; }
   .h-dibujo svg { display: block; width: 100%; height: auto; max-height: 34mm; }
   .h-manos { display: flex; flex-wrap: wrap; gap: 0 6mm; font-size: 9pt; }
   .h-ficha { display: inline-block; width: 0; height: 0; border: 1.3mm solid; margin-right: 1.2mm; }

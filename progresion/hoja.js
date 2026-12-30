@@ -163,8 +163,8 @@
   function acordes(p, resuelta) {
     var s = crear("section");
     s.appendChild(crear("h2", "", "Toca cada acorde con las dos manos"));
-    s.appendChild(crear("p", "h-ayuda", "El círculo azul es la mano derecha y el cuadrado naranja, la izquierda. " +
-      "El número es el dedo: 1 es el pulgar y 5 el meñique. Do4 es el do central."));
+    s.appendChild(crear("p", "h-ayuda", "Círculo azul: mano derecha. Cuadrado naranja: izquierda. " +
+      "El número es el dedo (1, pulgar; 5, meñique). Do4 es el do central."));
 
     var rango = rangoDe(resuelta), repite = p.acordes.length > 6;
     agrupar(p, resuelta).forEach(function (g) {
